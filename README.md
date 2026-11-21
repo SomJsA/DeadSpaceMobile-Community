@@ -18,10 +18,15 @@ The PC and Android source repositories are public.
 | --- | --- | --- |
 | PC（Windows） / PC (Windows) | [HyperHLE_ds_compat-pc](https://github.com/SomJsA/HyperHLE_ds_compat-pc) | [PC Releases](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases) |
 | Android（安卓） / Android | [HyperHLE_ds_compat-android](https://github.com/SomJsA/HyperHLE_ds_compat-android) | [Android Releases](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases) |
+| iOS／iPadOS（实验归档） / iOS / iPadOS (archived experiment) | [DeadSpaceLegacy-iOS-NoJIT](https://github.com/SomJsA/DeadSpaceLegacy-iOS-NoJIT) | [iOS 0.4.2 实验预发布 / Experimental pre-release](https://github.com/SomJsA/DeadSpaceLegacy-iOS-NoJIT/releases/tag/ios-v0.4.2-experimental) |
 
 源码、构建说明和对应平台的最新发布版本请查看上述仓库。
 
 See the repositories above for source code, build instructions, and the latest platform releases.
+
+iOS 是已归档的实验路线，0.4.2 提供未签名的免 JIT iPad 宿主。**iOS 开发已暂停，在有大佬愿意借一台 Mac 给我们调试之前，无法继续推进。**
+
+The iOS branch is archived. Version 0.4.2 is an unsigned, experimental no-JIT iPad host. **iOS development is paused until someone in the community can lend us a Mac for debugging.**
 
 本仓库作为统一的 Issue 反馈入口。安装包请从上述 Releases 获取；PC 安装所需的 marker 文件、高清纹理和最适配的 IPA 可从下方镜像获取。
 
