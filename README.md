@@ -4,33 +4,40 @@
 
 Dead Space Mobile (HD iOS port)
 
-本仓库是项目的公开说明、源码导航和统一 Issue 反馈入口，用于收集 PC 与 Android 版本的问题、建议与兼容性反馈。
+本仓库汇总 Windows、Linux、macOS、Android 和 iOS／iPadOS 的发布、源码与实现方式，也是统一的 Issue 反馈入口。
 
-This repository provides the public project overview, source-code navigation, and a unified Issue entry for PC and Android bug reports, suggestions, and compatibility feedback.
+This repository lists releases, source code, and implementation details for Windows, Linux, macOS, Android, and iOS/iPadOS. Use Issues to report bugs and compatibility problems or to share suggestions.
 
 ## 公开源码与下载 / Public source code and downloads
 
-PC 与 Android 版本的源码均已公开。
+### 公开发布 / Public releases
 
-The PC and Android source repositories are public.
+| 平台 / Platform | 最新发布 / Current releases | 发布目录 / Release index | 实现与源码 / Implementation and source |
+| --- | --- | --- | --- |
+| WinX86（x86_64） | [R5.1 正式版 / Stable](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases/tag/20261125-r5.1) · [R5.7 预发布 / Pre-release](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases/tag/20261130-r5.7) | [Windows Releases](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases) | HyperHLE、Dynarmic、SDL2，C# WinForms 启动器 / launcher · [仓库 / Repo](https://github.com/SomJsA/HyperHLE_ds_compat-pc) · [启动器目录 / Launcher](https://github.com/SomJsA/HyperHLE_ds_compat-pc/tree/20261130-r5.7/tools/pc-runtime) |
+| Android ARM64（arm64-v8a） | [R5.2 DATA／HD 正式版 / Stable](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases/tag/20261125-r5.2) · [R5.3 DATA／HD 手柄实验预发布 / Experimental gamepad pre-release](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases/tag/20261127-r5.3) | [Android Releases](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases) | HyperHLE、Dynarmic 和 SDL2，Java Android 宿主 / Java Android host · [仓库 / Repo](https://github.com/SomJsA/HyperHLE_ds_compat-android) · [Android 目录 / Source](https://github.com/SomJsA/HyperHLE_ds_compat-android/tree/20261127-r5.3/android) |
+| iOS／iPadOS ARM64 | [0.4.2 实验预发布 / Experimental pre-release](https://github.com/SomJsA/DeadSpaceLegacy-iOS-NoJIT/releases/tag/ios-v0.4.2-experimental) | [iOS Releases](https://github.com/SomJsA/DeadSpaceLegacy-iOS-NoJIT/releases) | HyperHLE Android 集成线，ARM 解释器免 JIT / Android-derived HyperHLE host with a no-JIT ARM interpreter · [独立仓库 / Repo](https://github.com/SomJsA/DeadSpaceLegacy-iOS-NoJIT) · [解释器目录 / Interpreter](https://github.com/SomJsA/DeadSpaceLegacy-iOS-NoJIT/tree/ios-v0.4.2-experimental/src/cpu/arm_interpreter) |
 
-| 平台 / Platform | 源码仓库 / Source repository | 发布版本与下载 / Releases and downloads |
+**已收到捐赠的 Mac 和 iPhone SE（第 3 代），iOS 开发已恢复。感谢捐赠者。** 0.4.2 提供未签名的 iPad 实验宿主。iOS／iPadOS 真机游玩待验收。
+
+**iOS development has resumed after we received a donated Mac and iPhone SE (3rd generation). Thank you to the donor.** Version 0.4.2 is an unsigned, experimental iPad host. Testing on physical iOS and iPadOS devices is pending.
+
+### R0.9 桌面候选 / R0.9 desktop candidate
+
+**私有测试，需登录并具有仓库访问权限。 / Private testing. Sign-in and repository access are required.** 六个包采用对应架构的原生 HyperHLE 宿主、Dynarmic 和 SDL2。发布页附校验值。 / The six packages use native HyperHLE hosts with Dynarmic and SDL2. Checksums are on the release page. [R0.9 RC1 预发布 / Pre-release](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/releases/tag/r0.9-rc1) · [发布目录 / Release index](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/releases) · [源码仓库 / Source repository](https://github.com/SomJsA/DeadSpaceLegacy-R0.9)
+
+| 平台 / Platform | RC1 下载 / Download | 平台实现与目录 / Platform implementation and source |
 | --- | --- | --- |
-| PC（Windows） / PC (Windows) | [HyperHLE_ds_compat-pc](https://github.com/SomJsA/HyperHLE_ds_compat-pc) | [PC Releases](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases) |
-| Android（安卓） / Android | [HyperHLE_ds_compat-android](https://github.com/SomJsA/HyperHLE_ds_compat-android) | [Android Releases](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases) |
-| iOS／iPadOS（实验归档） / iOS / iPadOS (archived experiment) | [DeadSpaceLegacy-iOS-NoJIT](https://github.com/SomJsA/DeadSpaceLegacy-iOS-NoJIT) | [iOS 0.4.2 实验预发布 / Experimental pre-release](https://github.com/SomJsA/DeadSpaceLegacy-iOS-NoJIT/releases/tag/ios-v0.4.2-experimental) |
+| WinX86（x86_64） | [ZIP](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/releases/download/r0.9-rc1/DeadSpaceMobile-r0.9-rc1-windows-x86_64.zip) | C# WinForms 启动器 / launcher · [构建目录 / Build](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/tree/5223844f21174b506829f3a32e2ddeada97adc50/tools/r09-desktop) |
+| WinARM（ARM64） | [ZIP](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/releases/download/r0.9-rc1/DeadSpaceMobile-r0.9-rc1-windows-arm64.zip) | Windows Fiber 客体线程调度 / guest thread scheduling · [调度源码 / Scheduler](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/tree/302fb63a108b2ead3b01ae34c73304b6883d9ac8/src/host_coroutine) · [构建目录 / Build](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/tree/302fb63a108b2ead3b01ae34c73304b6883d9ac8/tools/r09-desktop) |
+| LinuxX86（x86_64） | [TAR.GZ](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/releases/download/r0.9-rc1/DeadSpaceMobile-r0.9-rc1-linux-x86_64.tar.gz) | 原生 ELF 与启动脚本 / Native ELF and launcher script · [构建目录 / Build](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/tree/5223844f21174b506829f3a32e2ddeada97adc50/tools/r09-desktop) |
+| Linux ARM64 | [TAR.GZ](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/releases/download/r0.9-rc1/DeadSpaceMobile-r0.9-rc1-linux-arm64.tar.gz) | 原生 AArch64 ELF 与启动脚本 / Native AArch64 ELF and launcher script · [构建目录 / Build](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/tree/5223844f21174b506829f3a32e2ddeada97adc50/tools/r09-desktop) |
+| Mac ARM64（Apple Silicon） | [ZIP](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/releases/download/r0.9-rc1/DeadSpaceMobile-r0.9-rc1-macos-arm64.zip) | 原生 ARM64 `.app`，临时签名 / Native ARM64 `.app` with ad hoc signing · [构建目录 / Build](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/tree/5223844f21174b506829f3a32e2ddeada97adc50/tools/r09-desktop) |
+| Mac x86_64（Intel） | [ZIP](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/releases/download/r0.9-rc1/DeadSpaceMobile-r0.9-rc1-macos-x86_64.zip) | 原生 x86_64 `.app`，临时签名 / Native x86_64 `.app` with ad hoc signing · [构建目录 / Build](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/tree/5223844f21174b506829f3a32e2ddeada97adc50/tools/r09-desktop) |
 
-源码、构建说明和对应平台的最新发布版本请查看上述仓库。
+安装包请从上方 Releases 获取。Windows 安装器所需的 marker 文件、高清纹理和最适配的 IPA 可从下方镜像获取。
 
-See the repositories above for source code, build instructions, and the latest platform releases.
-
-iOS 是已归档的实验路线，0.4.2 提供未签名的免 JIT iPad 宿主。**iOS 开发已暂停，在有大佬愿意借一台 Mac 给我们调试之前，无法继续推进。**
-
-The iOS branch is archived. Version 0.4.2 is an unsigned, experimental no-JIT iPad host. **iOS development is paused until someone in the community can lend us a Mac for debugging.**
-
-本仓库作为统一的 Issue 反馈入口。安装包请从上述 Releases 获取；PC 安装所需的 marker 文件、高清纹理和最适配的 IPA 可从下方镜像获取。
-
-This repository is the unified Issue feedback entry. Get the installers from the Releases pages above. The mirrors below provide the PC marker file, HD textures, and the best-suited IPA version.
+Get the installers from the Releases pages above. The mirrors below provide the Windows marker file, HD textures, and the best-suited IPA version.
 
 ## marker 与高清资源 / Marker and HD resources
 
