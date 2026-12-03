@@ -22,18 +22,23 @@ This repository lists releases, source code, and implementation details for Wind
 
 **iOS development has resumed after we received a donated Mac and iPhone SE (3rd generation). Thank you to the donor.** Version 0.4.2 is an unsigned, experimental iPad host. Testing on physical iOS and iPadOS devices is pending.
 
-### R0.9 桌面候选 / R0.9 desktop candidate
+现有 Windows x86_64 和 Android 发布线沿用各自的兼容范围。旧 IPA 的逐版适配由 PC R6 维护。WinARM、Linux、macOS 和 iOS／iPadOS 的适配范围为原版 1.3.34，以及内含同版 IPA 和高清纹理的 `vandal.marker`。各平台的 marker 导入和高清纹理验收仍在推进。
 
-**私有测试，需登录并具有仓库访问权限。 / Private testing. Sign-in and repository access are required.** 六个包采用对应架构的原生 HyperHLE 宿主、Dynarmic 和 SDL2。发布页附校验值。 / The six packages use native HyperHLE hosts with Dynarmic and SDL2. Checksums are on the release page. [R0.9 RC1 预发布 / Pre-release](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/releases/tag/r0.9-rc1) · [发布目录 / Release index](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/releases) · [源码仓库 / Source repository](https://github.com/SomJsA/DeadSpaceLegacy-R0.9)
+Existing Windows x86_64 and Android releases keep their current compatibility scope. PC R6 covers compatibility with older IPAs. WinARM, Linux, macOS, and iOS/iPadOS target the original 1.3.34 IPA and `vandal.marker` containing that version and HD textures. Marker import and HD texture verification remain in progress for these platforms.
 
-| 平台 / Platform | RC1 下载 / Download | 平台实现与目录 / Platform implementation and source |
+### 0.9 桌面测试 / 0.9 desktop testing
+
+桌面源码、构建和修复在 [HyperHLE_ds_compat-desktop](https://github.com/SomJsA/HyperHLE_ds_compat-desktop) 统一维护。**0.9 目前为私有测试，BUG 极多。** 有仓库访问权限的测试者可查看 [私有发布目录](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/releases)。Windows x86_64 的公开下载见上表 WinX86 一行。
+
+Desktop source, builds, and fixes are maintained in [HyperHLE_ds_compat-desktop](https://github.com/SomJsA/HyperHLE_ds_compat-desktop). **0.9 is currently private and experimental, with many bugs.** Testers with repository access can see the [private release index](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/releases). For public Windows x86_64 downloads, see WinX86 in the table above.
+
+| 平台 / Platform | 0.9 验证状态 / Test status | 平台实现与源码目录 / Implementation and source |
 | --- | --- | --- |
-| WinX86（x86_64） | [ZIP](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/releases/download/r0.9-rc1/DeadSpaceMobile-r0.9-rc1-windows-x86_64.zip) | C# WinForms 启动器 / launcher · [构建目录 / Build](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/tree/5223844f21174b506829f3a32e2ddeada97adc50/tools/r09-desktop) |
-| WinARM（ARM64） | [ZIP](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/releases/download/r0.9-rc1/DeadSpaceMobile-r0.9-rc1-windows-arm64.zip) | Windows Fiber 客体线程调度 / guest thread scheduling · [调度源码 / Scheduler](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/tree/302fb63a108b2ead3b01ae34c73304b6883d9ac8/src/host_coroutine) · [构建目录 / Build](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/tree/302fb63a108b2ead3b01ae34c73304b6883d9ac8/tools/r09-desktop) |
-| LinuxX86（x86_64） | [TAR.GZ](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/releases/download/r0.9-rc1/DeadSpaceMobile-r0.9-rc1-linux-x86_64.tar.gz) | 原生 ELF 与启动脚本 / Native ELF and launcher script · [构建目录 / Build](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/tree/5223844f21174b506829f3a32e2ddeada97adc50/tools/r09-desktop) |
-| Linux ARM64 | [TAR.GZ](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/releases/download/r0.9-rc1/DeadSpaceMobile-r0.9-rc1-linux-arm64.tar.gz) | 原生 AArch64 ELF 与启动脚本 / Native AArch64 ELF and launcher script · [构建目录 / Build](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/tree/5223844f21174b506829f3a32e2ddeada97adc50/tools/r09-desktop) |
-| Mac ARM64（Apple Silicon） | [ZIP](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/releases/download/r0.9-rc1/DeadSpaceMobile-r0.9-rc1-macos-arm64.zip) | 原生 ARM64 `.app`，临时签名 / Native ARM64 `.app` with ad hoc signing · [构建目录 / Build](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/tree/5223844f21174b506829f3a32e2ddeada97adc50/tools/r09-desktop) |
-| Mac x86_64（Intel） | [ZIP](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/releases/download/r0.9-rc1/DeadSpaceMobile-r0.9-rc1-macos-x86_64.zip) | 原生 x86_64 `.app`，临时签名 / Native x86_64 `.app` with ad hoc signing · [构建目录 / Build](https://github.com/SomJsA/DeadSpaceLegacy-R0.9/tree/5223844f21174b506829f3a32e2ddeada97adc50/tools/r09-desktop) |
+| WinARM（ARM64） | 原生构建及 Fiber／客体执行基础检查通过，待社区实玩 / Native build and basic fiber and guest execution checks, gameplay testing pending | Windows Fiber 客体线程调度 / [Guest scheduler](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/tree/7d6d35633d9aea523185071da672ef2619c75286/src/host_coroutine) · [构建 / Build](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/tree/7d6d35633d9aea523185071da672ef2619c75286/tools/r09-desktop) |
+| Linux x86_64 | Debian 虚拟机已测覆盖、续档和退出 / Upgrade, save resume, and exit tested on a Debian VM | 原生 ELF 与启动脚本 / Native ELF and launcher script · [构建 / Build](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/tree/7d6d35633d9aea523185071da672ef2619c75286/tools/r09-desktop) |
+| Linux ARM64 | 原生构建及 CLI 检查通过，待社区实玩 / Native build and CLI checks, gameplay testing pending | 原生 AArch64 ELF 与启动脚本 / Native AArch64 ELF and launcher script · [构建 / Build](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/tree/7d6d35633d9aea523185071da672ef2619c75286/tools/r09-desktop) |
+| macOS Intel（x86_64） | 原生构建及包型检查通过，待社区实玩 / Native build and package checks, gameplay testing pending | 原生 Intel 应用，临时签名 / Native Intel app with ad hoc signing · [构建 / Build](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/tree/7d6d35633d9aea523185071da672ef2619c75286/tools/r09-desktop) |
+| macOS Apple Silicon（ARM64） | 原生构建及包型检查通过，待社区实玩 / Native build and package checks, gameplay testing pending | 原生 ARM64 应用，临时签名 / Native ARM64 app with ad hoc signing · [构建 / Build](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/tree/7d6d35633d9aea523185071da672ef2619c75286/tools/r09-desktop) |
 
 安装包请从上方 Releases 获取。Windows 安装器所需的 marker 文件、高清纹理和最适配的 IPA 可从下方镜像获取。
 
