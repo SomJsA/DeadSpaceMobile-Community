@@ -26,7 +26,7 @@ This repository lists releases, source code, and implementation details for Wind
 
 Existing Windows x86_64 and Android releases keep their current compatibility scope. PC R6 covers compatibility with older IPAs. WinARM, Linux, macOS, and iOS/iPadOS target the original 1.3.34 IPA and `vandal.marker` containing that version and HD textures. Marker import and HD texture verification remain in progress for these platforms.
 
-### 0.9 桌面测试 / 0.9 desktop testing
+### 其他处于测试阶段的平台 / Other platforms in testing
 
 桌面源码、构建和修复在 [HyperHLE_ds_compat-desktop](https://github.com/SomJsA/HyperHLE_ds_compat-desktop) 统一维护。**0.9 目前为私有测试，BUG 极多。** 有仓库访问权限的测试者可查看 [私有发布目录](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/releases)。Windows x86_64 的公开下载见上表 WinX86 一行。
 
@@ -37,8 +37,9 @@ Desktop source, builds, and fixes are maintained in [HyperHLE_ds_compat-desktop]
 | WinARM（ARM64） | 原生构建及 Fiber／客体执行基础检查通过，待社区实玩 / Native build and basic fiber and guest execution checks, gameplay testing pending | Windows Fiber 客体线程调度 / [Guest scheduler](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/tree/7d6d35633d9aea523185071da672ef2619c75286/src/host_coroutine) · [构建 / Build](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/tree/7d6d35633d9aea523185071da672ef2619c75286/tools/r09-desktop) |
 | Linux x86_64 | Debian 虚拟机已测覆盖、续档和退出 / Upgrade, save resume, and exit tested on a Debian VM | 原生 ELF 与启动脚本 / Native ELF and launcher script · [构建 / Build](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/tree/7d6d35633d9aea523185071da672ef2619c75286/tools/r09-desktop) |
 | Linux ARM64 | 原生构建及 CLI 检查通过，待社区实玩 / Native build and CLI checks, gameplay testing pending | 原生 AArch64 ELF 与启动脚本 / Native AArch64 ELF and launcher script · [构建 / Build](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/tree/7d6d35633d9aea523185071da672ef2619c75286/tools/r09-desktop) |
-| macOS Intel（x86_64） | 原生构建及包型检查通过，待社区实玩 / Native build and package checks, gameplay testing pending | 原生 Intel 应用，临时签名 / Native Intel app with ad hoc signing · [构建 / Build](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/tree/7d6d35633d9aea523185071da672ef2619c75286/tools/r09-desktop) |
 | macOS Apple Silicon（ARM64） | 原生构建及包型检查通过，待社区实玩 / Native build and package checks, gameplay testing pending | 原生 ARM64 应用，临时签名 / Native ARM64 app with ad hoc signing · [构建 / Build](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/tree/7d6d35633d9aea523185071da672ef2619c75286/tools/r09-desktop) |
+
+macOS 的 0.9 测试目标为 Apple Silicon，Intel 构建留作私有实验。 / The 0.9 macOS testing target is Apple Silicon. Intel builds remain private experiments.
 
 安装包请从上方 Releases 获取。Windows 安装器所需的 marker 文件、高清纹理和最适配的 IPA 可从下方镜像获取。
 
