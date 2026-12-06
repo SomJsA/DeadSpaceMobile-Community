@@ -1,8 +1,8 @@
 # DEAD SPACE MOBILE
 
-死亡空间移动版（iOS 端高清移植）
+死亡空间移动版 · 原版跨平台兼容版
 
-Dead Space Mobile (HD iOS port)
+Dead Space Mobile Compatibility Edition
 
 本仓库汇总 Windows、Linux、macOS、Android 和 iOS／iPadOS 的发布、源码与实现方式，也是统一的 Issue 反馈入口。
 
@@ -16,11 +16,11 @@ This repository lists releases, source code, and implementation details for Wind
 | --- | --- | --- | --- |
 | WinX86（x86_64） | [R5.1 正式版 / Stable](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases/tag/20261125-r5.1) · [R5.7 预发布 / Pre-release](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases/tag/20261130-r5.7) | [Windows Releases](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases) | HyperHLE、Dynarmic、SDL2，C# WinForms 启动器 / launcher · [仓库 / Repo](https://github.com/SomJsA/HyperHLE_ds_compat-pc) · [启动器目录 / Launcher](https://github.com/SomJsA/HyperHLE_ds_compat-pc/tree/20261130-r5.7/tools/pc-runtime) |
 | Android ARM64（arm64-v8a） | [R5.2 DATA／HD 正式版 / Stable](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases/tag/20261125-r5.2) · [R5.3 DATA／HD 手柄实验预发布 / Experimental gamepad pre-release](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases/tag/20261127-r5.3) | [Android Releases](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases) | HyperHLE、Dynarmic 和 SDL2，Java Android 宿主 / Java Android host · [仓库 / Repo](https://github.com/SomJsA/HyperHLE_ds_compat-android) · [Android 目录 / Source](https://github.com/SomJsA/HyperHLE_ds_compat-android/tree/20261127-r5.3/android) |
-| iOS／iPadOS ARM64 | [0.4.2 实验预发布 / Experimental pre-release](https://github.com/SomJsA/DeadSpaceLegacy-iOS-NoJIT/releases/tag/ios-v0.4.2-experimental) | [iOS Releases](https://github.com/SomJsA/DeadSpaceLegacy-iOS-NoJIT/releases) | HyperHLE Android 集成线，ARM 解释器免 JIT / Android-derived HyperHLE host with a no-JIT ARM interpreter · [独立仓库 / Repo](https://github.com/SomJsA/DeadSpaceLegacy-iOS-NoJIT) · [解释器目录 / Interpreter](https://github.com/SomJsA/DeadSpaceLegacy-iOS-NoJIT/tree/ios-v0.4.2-experimental/src/cpu/arm_interpreter) |
+| iOS／iPadOS ARM64 | [0.85-R4 DATA 公开测试 / Public beta](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases/tag/ios-v0.85-R4) | [iOS Releases](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases) | ARM64 静态转译，无需 JIT / Static ARM64 translation · [仓库 / Repo](https://github.com/SomJsA/DeadSpaceLegacy-iOS) · [AOT 源码 / AOT source](https://github.com/SomJsA/DeadSpaceLegacy-iOS/tree/ios-v0.85-R4/tools/ios-ci/guest_aot) |
 
-**已收到捐赠的 Mac 和 iPhone SE（第 3 代），iOS 开发已恢复。感谢捐赠者。** 0.4.2 提供未签名的 iPad 实验宿主。iOS／iPadOS 真机游玩待验收。
+**感谢为 iOS 开发捐赠 Mac 和 iPhone SE（第 3 代）的玩家。** 0.85-R4 DATA 公开测试版内置原版 1.3.34，已在 iPhone SE（第 3 代）测试。侧载、日志反馈和存档备份步骤请见 [0.85-R4 发布说明](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases/tag/ios-v0.85-R4)。
 
-**iOS development has resumed after we received a donated Mac and iPhone SE (3rd generation). Thank you to the donor.** Version 0.4.2 is an unsigned, experimental iPad host. Testing on physical iOS and iPadOS devices is pending.
+**Thank you to the donors who made iOS development and device testing possible.** The 0.85-R4 DATA public beta includes the original 1.3.34 game and was tested on iPhone SE (3rd generation). See the [0.85-R4 release notes](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases/tag/ios-v0.85-R4) for sideloading, log reports, and save backups.
 
 现有 Windows x86_64 和 Android 发布线沿用各自的兼容范围。旧 IPA 的逐版适配由 PC R6 维护。WinARM、Linux、macOS 和 iOS／iPadOS 的适配范围为原版 1.3.34，以及内含同版 IPA 和高清纹理的 `vandal.marker`。各平台的 marker 导入和高清纹理验收仍在推进。
 
