@@ -73,6 +73,15 @@ When opening an Issue, please include:
 - 可复现步骤 / Reproduction steps
 - 日志或截图（请先移除个人信息） / Logs or screenshots, with personal information removed first
 
+### iOS playtest reports
+
+- **复现信息 / Reproduction** — 请注明设备型号、iOS/iPadOS 版本、测试版编号和复现步骤。性能问题请补充画质设置、场景、游玩多久后出现，以及大致帧率或截图。  
+  Include your device model, iOS/iPadOS version, test build, and steps to reproduce. For performance reports, include graphics settings, the scene, how long you had been playing, and approximate FPS or a screenshot if available.
+- **日志 / Logs** — 复现后打开「文件 → 我的 iPhone（或我的 iPad）→ DSL 3x FPS」，复制 `host-log.txt`。掉帧或卡顿可附 `Performance` 里对应那次试玩的记录。公开上传前请移除个人信息。  
+  After reproducing the issue, go to **Files → On My iPhone (or On My iPad) → DSL 3x FPS** and copy `host-log.txt`. For stutters or FPS drops, also include the matching session from `Performance` if present. Remove personal information from logs and screenshots before posting.
+- **复现存档 / Reproduction saves** — 在启动器选择「存档 → 游戏资料夹 → 抢救存档与设置」导出。请在 Issue 里注明有可复现的存档，等维护者联系后私下分享。  
+  In the launcher, choose **Saves → Data Folder → Rescue Saves and Settings**. Mention in your issue that you have a reproduction save. Share the exported files privately if a maintainer asks for them.
+
 Issue 反馈入口：
 
 Issue entry:
