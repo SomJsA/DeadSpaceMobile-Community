@@ -14,7 +14,7 @@ This repository lists releases, source code, and implementation details for Wind
 
 | 平台 / Platform | 最新发布 / Current releases | 发布目录 / Release index | 实现与源码 / Implementation and source |
 | --- | --- | --- | --- |
-| WinX86（x86_64） | [R5.1 正式版 / Stable](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases/tag/20261125-r5.1) · [R5.7 预发布 / Pre-release](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases/tag/20261130-r5.7) | [Windows Releases](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases) | HyperHLE、Dynarmic、SDL2，C# WinForms 启动器 / launcher · [仓库 / Repo](https://github.com/SomJsA/HyperHLE_ds_compat-pc) · [启动器目录 / Launcher](https://github.com/SomJsA/HyperHLE_ds_compat-pc/tree/20261130-r5.7/tools/pc-runtime) |
+| WinX86（x86_64） | [R6 正式版 / Stable](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases/tag/20261208-r6) · [IPA 兼容表 / Compatibility matrix](https://github.com/SomJsA/HyperHLE_ds_compat-pc/blob/20261208-r6/ADAPTATION-STATUS.md) | [Windows Releases](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases) | HyperHLE、Dynarmic、SDL2，C# WinForms 启动器 / launcher · [仓库 / Repo](https://github.com/SomJsA/HyperHLE_ds_compat-pc) · [启动器目录 / Launcher](https://github.com/SomJsA/HyperHLE_ds_compat-pc/tree/20261208-r6/tools/pc-runtime) |
 | Android ARM64（arm64-v8a） | [R5.2 DATA／HD 正式版 / Stable](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases/tag/20261125-r5.2) · [R5.3 DATA／HD 手柄实验预发布 / Experimental gamepad pre-release](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases/tag/20261127-r5.3) | [Android Releases](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases) | HyperHLE、Dynarmic 和 SDL2，Java Android 宿主 / Java Android host · [仓库 / Repo](https://github.com/SomJsA/HyperHLE_ds_compat-android) · [Android 目录 / Source](https://github.com/SomJsA/HyperHLE_ds_compat-android/tree/20261127-r5.3/android) |
 | iOS／iPadOS ARM64 | [0.85.1-R4 DATA 公开测试 / Public beta](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases/tag/ios-v0.85.1-R4) | [iOS Releases](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases) | ARM64 静态转译，无需 JIT / Static ARM64 translation · [仓库 / Repo](https://github.com/SomJsA/DeadSpaceLegacy-iOS) · [AOT 源码 / AOT source](https://github.com/SomJsA/DeadSpaceLegacy-iOS/tree/ios-v0.85.1-R4/tools/ios-ci/guest_aot) |
 
@@ -22,9 +22,9 @@ This repository lists releases, source code, and implementation details for Wind
 
 **Thank you to the donors who made iOS development and device testing possible.** The 0.85.1-R4 DATA public beta includes the original 1.3.34 game. Preliminary LiveContainer testing on an iPhone SE (3rd generation) reached the launcher and game startup screens. Full gameplay verification is pending. See the [0.85.1-R4 release notes](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases/tag/ios-v0.85.1-R4) for sideloading, log reports, and save backups.
 
-现有 Windows x86_64 和 Android 发布线沿用各自的兼容范围。旧 IPA 的逐版适配由 PC R6 维护。WinARM、Linux、macOS 和 iOS／iPadOS 的适配范围为原版 1.3.34，以及内含同版 IPA 和高清纹理的 `vandal.marker`。各平台的 marker 导入和高清纹理验收仍在推进。
+现有 Windows x86_64 和 Android 发布线沿用各自的兼容范围。PC R6 增加常见旧 IPA 的适配。WinARM、Linux、macOS 和 iOS／iPadOS 的适配范围为原版 1.3.34，以及内含同版 IPA 和高清纹理的 `vandal.marker`。各平台的 marker 导入和高清纹理验收仍在推进。
 
-Existing Windows x86_64 and Android releases keep their current compatibility scope. PC R6 covers compatibility with older IPAs. WinARM, Linux, macOS, and iOS/iPadOS target the original 1.3.34 IPA and `vandal.marker` containing that version and HD textures. Marker import and HD texture verification remain in progress for these platforms.
+Existing Windows x86_64 and Android releases keep their current compatibility scope. PC R6 adds compatibility for common older IPAs. WinARM, Linux, macOS, and iOS/iPadOS target the original 1.3.34 IPA and `vandal.marker` containing that version and HD textures. Marker import and HD texture verification remain in progress for these platforms.
 
 ### 其他处于测试阶段的平台 / Other platforms in testing
 
@@ -44,6 +44,18 @@ macOS 的 0.9 测试目标为 Apple Silicon，Intel 构建留作私有实验。 
 安装包请从上方 Releases 获取。Windows 安装器所需的 marker 文件、高清纹理和最适配的 IPA 可从下方镜像获取。
 
 Get the installers from the Releases pages above. The mirrors below provide the Windows marker file, HD textures, and the best-suited IPA version.
+
+## Windows PC R6 下载 / Windows PC R6 downloads
+
+Windows R6 的 Release 提供安装器 EXE、内含同一安装器的无密码 ZIP、IPA 兼容表和 SHA-256 清单。EXE 或 ZIP 任选其一。首次安装可直接选自己的原版 IPA，仍推荐匹配 1.3.34 的 `vandal.marker`。覆盖升级时资源来源可留空。
+
+The Windows R6 Release provides the installer EXE, the same installer in a password-free ZIP, the IPA compatibility matrix, and SHA-256 checksums. Choose either installer. You can import your own original IPA directly. The matching 1.3.34 marker remains recommended. Leave the resource field blank when upgrading.
+
+R6 之后，其他 IPA 不再随每次发布逐版跑专项回归。仍接受 Issue 和相关发布帖评论区提交的适配请求。此次验证约花一周，部分用例更久，后续无法承诺 24 小时内解决。
+
+After R6, additional IPAs will no longer receive dedicated regression testing in every release. Compatibility requests remain welcome in Issues and relevant release-post comments. This pass took about a week, and some cases took longer. There is no 24-hour turnaround commitment.
+
+[R6 下载与更新日志 / Downloads and changelog](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases/tag/20261208-r6) · [反馈 / Report an issue](https://github.com/SomJsA/DeadSpaceMobile-Community/issues/new/choose)
 
 ## marker 与高清资源 / Marker and HD resources
 
