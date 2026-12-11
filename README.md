@@ -7,11 +7,11 @@ An unofficial compatibility project for the original Dead Space Mobile on iOS, c
 
 ## 下载 / Downloads
 
-| 平台 / Platform | 推荐下载 / Recommended | 其他版本与说明 / Alternatives and notes |
-| --- | --- | --- |
-| Windows x64 | [PC R6 正式版 / Stable](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases/tag/20261208-r6) | [IPA 兼容表 / Compatibility matrix](https://github.com/SomJsA/HyperHLE_ds_compat-pc/blob/20261208-r6/ADAPTATION-STATUS.md) · [历史发布 / Release history](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases) |
-| Android ARM64 | [R5.2 DATA／HD 正式版 / Stable](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases/tag/20261125-r5.2) | [R5.3 手柄实验版 / Experimental controller support](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases/tag/20261127-r5.3) · [历史发布 / Release history](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases) |
-| iOS／iPadOS ARM64 | [0.89-F3-R7-60FPS DATA 公开测试版 / Public test](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases/tag/ios-v0.89-F3-R7-60FPS) | [R4 LiveContainer 初步测试 / Preliminary testing](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases/tag/ios-v0.85.1-R4) · [历史发布 / Release history](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases) |
+| 平台 / Platform | 推荐下载 / Recommended download |
+| --- | --- |
+| Windows x64 | [Releases](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases) |
+| Android ARM64 | [Releases](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases) |
+| iOS／iPadOS ARM64 | [Releases](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases) |
 
 [报告问题 / Report an issue](https://github.com/SomJsA/DeadSpaceMobile-Restored/issues/new/choose)
 
@@ -21,18 +21,17 @@ An unofficial compatibility project for the original Dead Space Mobile on iOS, c
 
 In both comparisons, the leftmost panel labeled **Reference** shows textures from the original Android edition. The remaining panels show iOS textures. The exact Android build and graphics settings are unconfirmed, and the frames and camera angles differ.
 
-![RIG 护甲 · 左为 Android，右为 iOS / RIG armor, Android on the left and iOS on the right](media/Dead-Space-textures-corridor.png)
-
-**RIG 图两边都带有信用点增幅器（Credit Booster）、武器输出模块（Weapon Output Module）和护甲完整性模块（Armor Integrity Module）这三件附件。它们原先通过 iOS App Store 内购取得。现在只能通过修改支持它们的后期 iOS 存档恢复；原版 Android 及对照过的早期 iOS 存档没有这些对应键。 [原 iOS 商店说明存档](https://gamefaqs.gamespot.com/iphone/620197-dead-space/data#description)
-
-**Both RIG panels show the Credit Booster, Weapon Output Module, and Armor Integrity Module.** Originally sold through iOS App Store in-app purchases, they can now be restored by editing a compatible later iOS save. The corresponding keys are absent from the original Android saves and the early iOS saves examined. [Archived App Store description](https://gamefaqs.gamespot.com/iphone/620197-dead-space/data#description)
-
-<details>
-<summary>尸变体材质 / Necromorph textures</summary>
+### 尸变体材质 / Necromorph textures
 
 ![尸变体材质 · 左为 Android，中间和右侧为 iOS / Necromorph textures, Android on the left and iOS in the other two panels](media/Dead-Space-textures-combat.png)
 
-</details>
+### RIG 护甲 / RIG armor
+
+![RIG 护甲 · 左为 Android，右为 iOS / RIG armor, Android on the left and iOS on the right](media/Dead-Space-textures-corridor.png)
+
+**RIG 图两边都带有信用点增幅器（Credit Booster）、武器输出模块（Weapon Output Module）和护甲完整性模块（Armor Integrity Module）这三件附件。**它们原先通过 iOS App Store 内购取得。现在只能通过修改支持它们的后期 iOS 存档恢复；原版 Android 及对照过的早期 iOS 存档没有这些对应键。 [原 iOS 商店说明存档](https://gamefaqs.gamespot.com/iphone/620197-dead-space/data#description)
+
+**Both RIG panels show the Credit Booster, Weapon Output Module, and Armor Integrity Module.** Originally sold through iOS App Store in-app purchases, they can now be restored by editing a compatible later iOS save. The corresponding keys are absent from the original Android saves and the early iOS saves examined. [Archived App Store description](https://gamefaqs.gamespot.com/iphone/620197-dead-space/data#description)
 
 ## 模式与武器 / Modes and weapons
 
@@ -50,12 +49,12 @@ The original Android release has Story mode. Later iOS releases add chapter sele
 
 ## 安装与平台状态 / Installation and platform status
 
-- **Windows x64** — R6 的 EXE 与无密码 ZIP 含同一安装器。首次安装可导入表中支持的原版 IPA，推荐匹配 1.3.34 的 `vandal.marker`。覆盖升级可留空资源来源。旧版 IPA 的完整游玩验证进度见兼容表。  
-  R6 ships the same installer as an EXE and a password-free ZIP. On first install, import a supported original IPA or use the recommended 1.3.34 `vandal.marker`. Existing users can leave the resource field blank when upgrading. See the matrix for legacy IPA playthrough coverage.
+- **Windows x64** — R6 的 EXE 与无密码 ZIP 含同一安装器。首次安装可导入表中支持的原版 IPA，推荐匹配 1.3.34 的 `vandal.marker`。覆盖升级可留空资源来源。旧版 IPA 的完整游玩验证进度见 [兼容表](https://github.com/SomJsA/HyperHLE_ds_compat-pc/blob/20261208-r6/ADAPTATION-STATUS.md)。  
+  R6 ships the same installer as an EXE and a password-free ZIP. On first install, import a supported original IPA or use the recommended 1.3.34 `vandal.marker`. Existing users can leave the resource field blank when upgrading. See the [compatibility matrix](https://github.com/SomJsA/HyperHLE_ds_compat-pc/blob/20261208-r6/ADAPTATION-STATUS.md) for legacy IPA playthrough coverage.
 - **Android ARM64** — R5.2 DATA 使用原版纹理，HD 内置 4× 高清纹理并默认启用高级光影。R5.3 的 USB 和蓝牙手柄支持为实验功能。  
   R5.2 DATA uses original textures. HD includes 4× textures and enables advanced lighting by default. USB and Bluetooth controllers are experimental in R5.3.
-- **iOS／iPadOS** — R7 提供未签名 DATA IPA，需签名侧载。iPhone SE（第 3 代）已实机试玩。iPhone Duo 的内外屏和翻盖切换为实验功能，目前公开验证来自模拟器。新版加入按启动时屏幕比例调整视野，已知问题见对应发布说明。  
-  Sign and sideload the unsigned R7 DATA IPA. Gameplay was tested on an iPhone SE (3rd generation). The iPhone Duo's inner and outer displays and fold transitions are experimental, with public verification so far in the simulator. The build adapts the field of view to the display at game launch. See the release notes for known issues.
+- **iOS／iPadOS** — R7 提供未签名 DATA IPA，需签名侧载。iPhone SE（第 3 代）已实机试玩。iPhone Duo 的内外屏和翻盖切换为实验功能，目前公开验证来自模拟器。新版加入按启动时屏幕比例调整视野，已知问题见对应发布说明。LiveContainer 初步兼容见 [R4 测试记录](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases/tag/ios-v0.85.1-R4)。  
+  Sign and sideload the unsigned R7 DATA IPA. Gameplay was tested on an iPhone SE (3rd generation). The iPhone Duo's inner and outer displays and fold transitions are experimental, with public verification so far in the simulator. The build adapts the field of view to the display at game launch. See the release notes for known issues and the [R4 notes](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases/tag/ios-v0.85.1-R4) for preliminary LiveContainer testing.
 - **Windows ARM64、Linux、macOS** — 桌面 0.9 仍处于私有测试。目标为原版 1.3.34。Linux x64 已做 Debian VM 的覆盖、续档和退出测试。macOS 目标为 Apple Silicon，Intel 为私有实验。  
   Desktop 0.9 is in private testing and targets the original 1.3.34. The Linux x64 build was tested in a Debian VM for upgrades, save resume, and exit. The macOS target is Apple Silicon. Intel builds are private experiments. [有权限的测试者 / Private desktop releases](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/releases)
 
