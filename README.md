@@ -17,18 +17,36 @@ An unofficial compatibility project for the original Dead Space Mobile on iOS, c
 
 ## 游戏内画面对照 / In-game visual comparisons
 
-两张对照图展示 iOS 画面里的 RIG 护甲和尸变体材质。参考图的版本和画质设置尚未确认，各图的取帧和镜头角度也不同。
+两张图中，标为 **Reference** 的最左栏均为原版 Android 材质，其余栏为 iOS 材质。Android 截图的具体版本和画质设置尚未确认，各栏的取帧和镜头角度也不同。
 
-The two comparisons show RIG armor and Necromorph textures in the iOS game. The reference build and graphics settings are unconfirmed, and the frames and camera angles differ.
+In both comparisons, the leftmost panel labeled **Reference** shows textures from the original Android edition. The remaining panels show iOS textures. The exact Android build and graphics settings are unconfirmed, and the frames and camera angles differ.
 
-![RIG 护甲 · 参考画面与 iOS 画面 / RIG armor, reference and iOS](media/Dead-Space-textures-corridor.png)
+![RIG 护甲 · 左为 Android，右为 iOS / RIG armor, Android on the left and iOS on the right](media/Dead-Space-textures-corridor.png)
+
+**RIG 图两边都带有信用点增幅器（Credit Booster）、武器输出模块（Weapon Output Module）和护甲完整性模块（Armor Integrity Module）这三件附件。它们原先通过 iOS App Store 内购取得。现在只能通过修改支持它们的后期 iOS 存档恢复；原版 Android 及对照过的早期 iOS 存档没有这些对应键。 [原 iOS 商店说明存档](https://gamefaqs.gamespot.com/iphone/620197-dead-space/data#description)
+
+**Both RIG panels show the Credit Booster, Weapon Output Module, and Armor Integrity Module.** Originally sold through iOS App Store in-app purchases, they can now be restored by editing a compatible later iOS save. The corresponding keys are absent from the original Android saves and the early iOS saves examined. [Archived App Store description](https://gamefaqs.gamespot.com/iphone/620197-dead-space/data#description)
 
 <details>
 <summary>尸变体材质 / Necromorph textures</summary>
 
-![尸变体材质 · 参考画面与 iOS 两种模型 / Necromorph textures, reference and two iOS variants](media/Dead-Space-textures-combat.png)
+![尸变体材质 · 左为 Android，中间和右侧为 iOS / Necromorph textures, Android on the left and iOS in the other two panels](media/Dead-Space-textures-combat.png)
 
 </details>
+
+## 模式与武器 / Modes and weapons
+
+原版 Android 发行版只有剧情。后期 iOS 版的「开始游戏」菜单还提供章节选择、无尽模式和夺命 5 分钟。下图为 PC 兼容版运行原版 iPad 1.3.11 时的英文菜单实拍。
+
+The original Android release has Story mode. Later iOS releases add chapter selection, Endless, and 5 Minutes to Kill. The English menu below was captured on PC while running the original iPad 1.3.11 release.
+
+![英文模式选择 / English Play menu with Story, Chapters, Endless, and 5 Minutes to Kill](media/ios-play-modes-en.jpg)
+
+**重型脉冲步枪（Heavy Pulse Rifle）** 也是后期 iOS 更新加入的武器。原版 Android 发行版的武器表没有它。下图为 PC 兼容版的游戏内实拍。 [当年 iOS 更新报道](https://www.pocketgamer.com/dead-space/dead-space-ios-updated-with-new-survival-mode-heavy-pulse-rifle/)
+
+**The Heavy Pulse Rifle** was also introduced in a later iOS update. The original Android release lacks it. The screenshot below was captured in gameplay on the PC compatibility build. [Contemporary coverage of the iOS update](https://www.pocketgamer.com/dead-space/dead-space-ios-updated-with-new-survival-mode-heavy-pulse-rifle/)
+
+![PC 兼容版游戏内的重型脉冲步枪 / Heavy Pulse Rifle in gameplay on the PC compatibility build](media/heavy-pulse-rifle.jpg)
 
 ## 安装与平台状态 / Installation and platform status
 
