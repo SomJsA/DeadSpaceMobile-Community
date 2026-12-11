@@ -1,61 +1,48 @@
-# DEAD SPACE MOBILE
+# 死亡空间移动版 · 跨平台复原计划
+**Dead Space Mobile: Restored**
 
-死亡空间移动版 · 原版跨平台兼容版
+基于《死亡空间 移动版》原版 iOS 1.3.34 的非官方兼容项目。Windows、Android 和 iOS／iPadOS 已提供公开下载。PC 支持常见旧版 IPA，iOS 公开测试版可通过静态 ARM64 转译运行，无需 JIT。
 
-Dead Space Mobile Compatibility Edition
+An unofficial compatibility project for the original Dead Space Mobile on iOS, centered on version 1.3.34. Public builds are available for Windows, Android, and iOS/iPadOS. The PC edition supports common legacy IPAs, and the iOS public test uses static ARM64 translation for JIT-less play.
 
-本仓库汇总 Windows、Linux、macOS、Android 和 iOS／iPadOS 的发布、源码与实现方式，也是统一的 Issue 反馈入口。
+## 下载 / Downloads
 
-This repository lists releases, source code, and implementation details for Windows, Linux, macOS, Android, and iOS/iPadOS. Use Issues to report bugs and compatibility problems or to share suggestions.
-
-## 公开源码与下载 / Public source code and downloads
-
-### 公开发布 / Public releases
-
-| 平台 / Platform | 最新发布 / Current releases | 发布目录 / Release index | 实现与源码 / Implementation and source |
-| --- | --- | --- | --- |
-| WinX86（x86_64） | [R6 正式版 / Stable](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases/tag/20261208-r6) · [IPA 兼容表 / Compatibility matrix](https://github.com/SomJsA/HyperHLE_ds_compat-pc/blob/20261208-r6/ADAPTATION-STATUS.md) | [Windows Releases](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases) | HyperHLE、Dynarmic、SDL2，C# WinForms 启动器 / launcher · [仓库 / Repo](https://github.com/SomJsA/HyperHLE_ds_compat-pc) · [启动器目录 / Launcher](https://github.com/SomJsA/HyperHLE_ds_compat-pc/tree/20261208-r6/tools/pc-runtime) |
-| Android ARM64（arm64-v8a） | [R5.2 DATA／HD 正式版 / Stable](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases/tag/20261125-r5.2) · [R5.3 DATA／HD 手柄实验预发布 / Experimental gamepad pre-release](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases/tag/20261127-r5.3) | [Android Releases](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases) | HyperHLE、Dynarmic 和 SDL2，Java Android 宿主 / Java Android host · [仓库 / Repo](https://github.com/SomJsA/HyperHLE_ds_compat-android) · [Android 目录 / Source](https://github.com/SomJsA/HyperHLE_ds_compat-android/tree/20261127-r5.3/android) |
-| iOS／iPadOS ARM64 | [0.85.1-R4 DATA 公开测试 / Public beta](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases/tag/ios-v0.85.1-R4) | [iOS Releases](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases) | ARM64 静态转译，无需 JIT / Static ARM64 translation · [仓库 / Repo](https://github.com/SomJsA/DeadSpaceLegacy-iOS) · [AOT 源码 / AOT source](https://github.com/SomJsA/DeadSpaceLegacy-iOS/tree/ios-v0.85.1-R4/tools/ios-ci/guest_aot) |
-
-**感谢为 iOS 开发捐赠 Mac 和 iPhone SE（第 3 代）的玩家。** 0.85.1-R4 DATA 公开测试版内置原版 1.3.34。初步兼容 LiveContainer，已在 iPhone SE（第 3 代）验证冷启动至启动器及进入游戏提示，完整实玩待验。侧载、日志反馈和存档备份步骤请见 [0.85.1-R4 发布说明](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases/tag/ios-v0.85.1-R4)。
-
-**Thank you to the donors who made iOS development and device testing possible.** The 0.85.1-R4 DATA public beta includes the original 1.3.34 game. Preliminary LiveContainer testing on an iPhone SE (3rd generation) reached the launcher and game startup screens. Full gameplay verification is pending. See the [0.85.1-R4 release notes](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases/tag/ios-v0.85.1-R4) for sideloading, log reports, and save backups.
-
-现有 Windows x86_64 和 Android 发布线沿用各自的兼容范围。PC R6 增加常见旧 IPA 的适配。WinARM、Linux、macOS 和 iOS／iPadOS 的适配范围为原版 1.3.34，以及内含同版 IPA 和高清纹理的 `vandal.marker`。各平台的 marker 导入和高清纹理验收仍在推进。
-
-Existing Windows x86_64 and Android releases keep their current compatibility scope. PC R6 adds compatibility for common older IPAs. WinARM, Linux, macOS, and iOS/iPadOS target the original 1.3.34 IPA and `vandal.marker` containing that version and HD textures. Marker import and HD texture verification remain in progress for these platforms.
-
-### 其他处于测试阶段的平台 / Other platforms in testing
-
-桌面源码、构建和修复在 [HyperHLE_ds_compat-desktop](https://github.com/SomJsA/HyperHLE_ds_compat-desktop) 统一维护。**0.9 目前为私有测试，BUG 极多。** 有仓库访问权限的测试者可查看 [私有发布目录](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/releases)。Windows x86_64 的公开下载见上表 WinX86 一行。
-
-Desktop source, builds, and fixes are maintained in [HyperHLE_ds_compat-desktop](https://github.com/SomJsA/HyperHLE_ds_compat-desktop). **0.9 is currently private and experimental, with many bugs.** Testers with repository access can see the [private release index](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/releases). For public Windows x86_64 downloads, see WinX86 in the table above.
-
-| 平台 / Platform | 0.9 验证状态 / Test status | 平台实现与源码目录 / Implementation and source |
+| 平台 / Platform | 推荐下载 / Recommended | 其他版本与说明 / Alternatives and notes |
 | --- | --- | --- |
-| WinARM（ARM64） | 原生构建及 Fiber／客体执行基础检查通过，待社区实玩 / Native build and basic fiber and guest execution checks, gameplay testing pending | Windows Fiber 客体线程调度 / [Guest scheduler](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/tree/7d6d35633d9aea523185071da672ef2619c75286/src/host_coroutine) · [构建 / Build](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/tree/7d6d35633d9aea523185071da672ef2619c75286/tools/r09-desktop) |
-| Linux x86_64 | Debian 虚拟机已测覆盖、续档和退出 / Upgrade, save resume, and exit tested on a Debian VM | 原生 ELF 与启动脚本 / Native ELF and launcher script · [构建 / Build](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/tree/7d6d35633d9aea523185071da672ef2619c75286/tools/r09-desktop) |
-| Linux ARM64 | 原生构建及 CLI 检查通过，待社区实玩 / Native build and CLI checks, gameplay testing pending | 原生 AArch64 ELF 与启动脚本 / Native AArch64 ELF and launcher script · [构建 / Build](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/tree/7d6d35633d9aea523185071da672ef2619c75286/tools/r09-desktop) |
-| macOS Apple Silicon（ARM64） | 原生构建及包型检查通过，待社区实玩 / Native build and package checks, gameplay testing pending | 原生 ARM64 应用，临时签名 / Native ARM64 app with ad hoc signing · [构建 / Build](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/tree/7d6d35633d9aea523185071da672ef2619c75286/tools/r09-desktop) |
+| Windows x64 | [PC R6 正式版 / Stable](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases/tag/20261208-r6) | [IPA 兼容表 / Compatibility matrix](https://github.com/SomJsA/HyperHLE_ds_compat-pc/blob/20261208-r6/ADAPTATION-STATUS.md) · [历史发布 / Release history](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases) |
+| Android ARM64 | [R5.2 DATA／HD 正式版 / Stable](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases/tag/20261125-r5.2) | [R5.3 手柄实验版 / Experimental controller support](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases/tag/20261127-r5.3) · [历史发布 / Release history](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases) |
+| iOS／iPadOS ARM64 | [0.89-F3-R7-60FPS DATA 公开测试版 / Public test](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases/tag/ios-v0.89-F3-R7-60FPS) | [R4 LiveContainer 初步测试 / Preliminary testing](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases/tag/ios-v0.85.1-R4) · [历史发布 / Release history](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases) |
 
-macOS 的 0.9 测试目标为 Apple Silicon，Intel 构建留作私有实验。 / The 0.9 macOS testing target is Apple Silicon. Intel builds remain private experiments.
+[报告问题 / Report an issue](https://github.com/SomJsA/DeadSpaceMobile-Restored/issues/new/choose)
 
-安装包请从上方 Releases 获取。Windows 安装器所需的 marker 文件、高清纹理和最适配的 IPA 可从下方镜像获取。
+## 游戏内画面对照 / In-game visual comparisons
 
-Get the installers from the Releases pages above. The mirrors below provide the Windows marker file, HD textures, and the best-suited IPA version.
+两张对照图展示 iOS 画面里的 RIG 护甲和尸变体材质。参考图的版本和画质设置尚未确认，各图的取帧和镜头角度也不同。
 
-## Windows PC R6 下载 / Windows PC R6 downloads
+The two comparisons show RIG armor and Necromorph textures in the iOS game. The reference build and graphics settings are unconfirmed, and the frames and camera angles differ.
 
-Windows R6 的 Release 提供安装器 EXE、内含同一安装器的无密码 ZIP、IPA 兼容表和 SHA-256 清单。EXE 或 ZIP 任选其一。首次安装可直接选自己的原版 IPA，仍推荐匹配 1.3.34 的 `vandal.marker`。覆盖升级时资源来源可留空。
+![RIG 护甲 · 参考画面与 iOS 画面 / RIG armor, reference and iOS](media/Dead-Space-textures-corridor.png)
 
-The Windows R6 Release provides the installer EXE, the same installer in a password-free ZIP, the IPA compatibility matrix, and SHA-256 checksums. Choose either installer. You can import your own original IPA directly. The matching 1.3.34 marker remains recommended. Leave the resource field blank when upgrading.
+<details>
+<summary>尸变体材质 / Necromorph textures</summary>
 
-R6 之后，其他 IPA 不再随每次发布逐版跑专项回归。仍接受 Issue 和相关发布帖评论区提交的适配请求。此次验证约花一周，部分用例更久，后续无法承诺 24 小时内解决。
+![尸变体材质 · 参考画面与 iOS 两种模型 / Necromorph textures, reference and two iOS variants](media/Dead-Space-textures-combat.png)
 
-After R6, additional IPAs will no longer receive dedicated regression testing in every release. Compatibility requests remain welcome in Issues and relevant release-post comments. This pass took about a week, and some cases took longer. There is no 24-hour turnaround commitment.
+</details>
 
-[R6 下载与更新日志 / Downloads and changelog](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases/tag/20261208-r6) · [反馈 / Report an issue](https://github.com/SomJsA/DeadSpaceMobile-Community/issues/new/choose)
+## 安装与平台状态 / Installation and platform status
+
+- **Windows x64** — R6 的 EXE 与无密码 ZIP 含同一安装器。首次安装可导入表中支持的原版 IPA，推荐匹配 1.3.34 的 `vandal.marker`。覆盖升级可留空资源来源。旧版 IPA 的完整游玩验证进度见兼容表。  
+  R6 ships the same installer as an EXE and a password-free ZIP. On first install, import a supported original IPA or use the recommended 1.3.34 `vandal.marker`. Existing users can leave the resource field blank when upgrading. See the matrix for legacy IPA playthrough coverage.
+- **Android ARM64** — R5.2 DATA 使用原版纹理，HD 内置 4× 高清纹理并默认启用高级光影。R5.3 的 USB 和蓝牙手柄支持为实验功能。  
+  R5.2 DATA uses original textures. HD includes 4× textures and enables advanced lighting by default. USB and Bluetooth controllers are experimental in R5.3.
+- **iOS／iPadOS** — R7 提供未签名 DATA IPA，需签名侧载。iPhone SE（第 3 代）已实机试玩。iPhone Duo 的内外屏和翻盖切换为实验功能，目前公开验证来自模拟器。新版加入按启动时屏幕比例调整视野，已知问题见对应发布说明。  
+  Sign and sideload the unsigned R7 DATA IPA. Gameplay was tested on an iPhone SE (3rd generation). The iPhone Duo's inner and outer displays and fold transitions are experimental, with public verification so far in the simulator. The build adapts the field of view to the display at game launch. See the release notes for known issues.
+- **Windows ARM64、Linux、macOS** — 桌面 0.9 仍处于私有测试。目标为原版 1.3.34。Linux x64 已做 Debian VM 的覆盖、续档和退出测试。macOS 目标为 Apple Silicon，Intel 为私有实验。  
+  Desktop 0.9 is in private testing and targets the original 1.3.34. The Linux x64 build was tested in a Debian VM for upgrades, save resume, and exit. The macOS target is Apple Silicon. Intel builds are private experiments. [有权限的测试者 / Private desktop releases](https://github.com/SomJsA/HyperHLE_ds_compat-desktop/releases)
+
+PC R6 之后，旧版 IPA 仍可通过 Issue 或发布帖评论提交适配请求。逐版专项回归与处理时间以实际安排为准。  
+Legacy IPA compatibility requests remain welcome through Issues and release comments. Dedicated regression coverage and turnaround depend on the request.
 
 ## marker 与高清资源 / Marker and HD resources
 
@@ -73,11 +60,29 @@ All mirrors below include `vandal.marker` for PC installation, HD textures, and 
 
 Use the installer to select a resource source. Do not upload game resources, personal saves, or signing credentials to this repository.
 
+## 源码、沿革与致谢 / Source, history, and credits
+
+| 平台 / Platform | 源码与实现 / Source and implementation |
+| --- | --- |
+| Windows x64 | [源码 / Source](https://github.com/SomJsA/HyperHLE_ds_compat-pc) · [WinForms 启动器 / Launcher](https://github.com/SomJsA/HyperHLE_ds_compat-pc/tree/20261208-r6/tools/pc-runtime) |
+| Android | [源码 / Source](https://github.com/SomJsA/HyperHLE_ds_compat-android) · [Android 宿主 / Host](https://github.com/SomJsA/HyperHLE_ds_compat-android/tree/20261127-r5.3/android) |
+| iOS／iPadOS | [源码 / Source](https://github.com/SomJsA/DeadSpaceLegacy-iOS) · [ARM64 静态转译 / AOT](https://github.com/SomJsA/DeadSpaceLegacy-iOS/tree/ios-v0.89-F3-R7-60FPS/tools/ios-ci/guest_aot) |
+| Windows ARM64、Linux、macOS | [桌面源码（需权限） / Desktop source (restricted access)](https://github.com/SomJsA/HyperHLE_ds_compat-desktop) |
+
+感谢 touchHLE 和 HyperHLE 的开发者、提供测试设备的玩家，以及参与汉化、反馈与复测的社区成员。早期 PC 兼容工作以 HyperHLE `2281c14` 为基线，针对 1.3.34 修复了 C++ RTTI、EAGL 帧呈现与 UIKit/CoreGraphics 兼容问题。后续逐步加入桌面输入适配、高清文字和 iOS 无 JIT 静态转译。
+
+Thanks to the touchHLE and HyperHLE developers, the players who donated test devices, and the community members who contributed translations, reports, and testing. The early PC work used HyperHLE `2281c14` as its baseline and addressed C++ RTTI, EAGL frame presentation, and UIKit/CoreGraphics compatibility for 1.3.34. Later work added desktop input, HD text, and JIT-less static translation for iOS.
+
+[HyperHLE 基线 / Baseline](https://github.com/HyperHLE/HyperHLE/commit/2281c14) · [touchHLE 记录 / Compatibility records](https://appdb.touchhle.org/apps/1312) · [PC 兼容改动 / Compatibility changes](https://github.com/SomJsA/HyperHLE_ds_compat-pc/blob/20261208-r6/CHANGES.md#2-run-time-compatibility-the-interesting-part)
+
+原作由 IronMonkey Studios 开发、Electronic Arts 发行。兼容层的源码许可证见各源码仓库。游戏及截图中的原作内容归各自权利人。  
+The original game was developed by IronMonkey Studios and published by Electronic Arts. Compatibility code is covered by the licenses in the source repositories. The game and original content shown in screenshots belong to their respective rights holders.
+
 ## Issue 反馈 / Issue feedback
 
-提交 Issue 时请尽量注明：
+提交 Issue 时请带上这些信息。
 
-When opening an Issue, please include:
+Include the following information in your report.
 
 - 使用的平台和系统版本 / Platform and OS version
 - 当前版本号 / Current version
@@ -94,11 +99,7 @@ When opening an Issue, please include:
 - **复现存档 / Reproduction saves** — 在启动器选择「存档 → 游戏资料夹 → 抢救存档与设置」导出。请在 Issue 里注明有可复现的存档，等维护者联系后私下分享。  
   In the launcher, choose **Saves → Data Folder → Rescue Saves and Settings**. Mention in your issue that you have a reproduction save. Share the exported files privately if a maintainer asks for them.
 
-Issue 反馈入口：
-
-Issue entry:
-
-- [提交 Issue / Open an Issue](https://github.com/SomJsA/DeadSpaceMobile-Community/issues/new/choose)
+- [提交 Issue / Open an Issue](https://github.com/SomJsA/DeadSpaceMobile-Restored/issues/new/choose)
 
 欢迎携带无法适配的 IPA 版本提交反馈；请不要在 Issue 中上传游戏资源、个人存档或签名凭据。
 
