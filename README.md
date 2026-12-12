@@ -1,21 +1,31 @@
 # 死亡空间移动版 · 跨平台复原计划
 **Dead Space Mobile: Restored**
 
-基于《死亡空间 移动版》原版 iOS 1.3.34 的非官方兼容项目。**R7公开测试版**已在 Windows、Android、iOS／iPadOS、Linux 和 macOS 发布。R7 的全画幅渲染可适配多数宽屏、窄窗和竖屏。iOS 版通过静态 ARM64 转译运行，无需 JIT。
+基于 iOS 1.3.34 原版的非官方兼容项目。**R7.1 公开测试版**保留 R7 的全画幅渲染，修复旧存档导致游戏菜单与高清字幕语言不一致的问题。章节选择会按可用宽度排列完整卡片。iOS 版通过静态 ARM64 转译运行，无需 JIT。
 
-An unofficial compatibility project for the original Dead Space Mobile on iOS, centered on version 1.3.34. The **R7 Public Beta** is available for Windows, Android, iOS/iPadOS, Linux, and macOS. Full-frame rendering adapts to most ultrawide, narrow, and portrait layouts. The iOS build uses static ARM64 translation for JIT-less play.
+An unofficial compatibility project for the original iOS 1.3.34 release. **R7.1 Public Beta** keeps R7’s full-frame rendering, fixes a language mismatch between game menus and HD subtitles with existing saves, and fits whole chapter cards to the available width. The iOS build uses static ARM64 translation and runs without JIT.
 
 ## 下载 / Downloads
 
-| 平台 / Platform | 发布页 / Releases | 源码 / Source | 实际测试 / What we tested |
+| 平台 / Platform | 发布页 / Releases | 源码 / Source | R7.1 实测 / R7.1 tests |
 | --- | --- | --- | --- |
-| Windows x64 | [Releases](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases) | [Source](https://github.com/SomJsA/HyperHLE_ds_compat-pc) | Windows 实装、覆盖升级、3:2／5:6 选章和 21:9 暂停。 / Windows install and upgrade, chapter selection at 3:2 and 5:6, pause at 21:9. |
-| Android ARM64 | [Releases](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases) | [Source](https://github.com/SomJsA/HyperHLE_ds_compat-android) | 小米平板 DATA 四画幅、移动及暂停，HD 4×纹理和第一章。 / Xiaomi tablet: four DATA aspect ratios, movement and pause, HD 4× textures and Chapter 1. |
-| iOS／iPadOS ARM64 | [Releases](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases) | [Source](https://github.com/SomJsA/DeadSpaceLegacy-iOS) | SE 3 真机横竖启动和双向旋转。Duo 为模拟器实测。 / Physical SE 3 for both start orientations and in-game rotation. Duo tested in the simulator. |
-| Linux x86_64 | [Releases](https://github.com/SomJsA/DeadSpaceMobile-Restored/releases) | [Source](https://github.com/SomJsA/HyperHLE_ds_compat-desktop) | Debian 虚拟机实装、软件渲染进关和操作。 / Debian VM install, chapter entry and controls with software rendering. |
-| macOS Apple Silicon | [Releases](https://github.com/SomJsA/DeadSpaceMobile-Restored/releases) | [Source](https://github.com/SomJsA/HyperHLE_ds_compat-desktop) | M1 实测智能分辨率、原味横向和第一章。 / Smart Resolution, original landscape and Chapter 1 on an M1 Mac. |
+| Windows x64 | [Releases](https://github.com/SomJsA/HyperHLE_ds_compat-pc/releases) | [Source](https://github.com/SomJsA/HyperHLE_ds_compat-pc) | 实测安装与覆盖升级、旧中文存档切英文、1／2／4 张选章与鼠标、方向键和模拟手柄。 / Install and upgrade, Chinese saves in English, one-, two- and four-card pages, mouse, arrow keys and virtual controller. |
+| Android ARM64 | [Releases](https://github.com/SomJsA/HyperHLE_ds_compat-android/releases) | [Source](https://github.com/SomJsA/HyperHLE_ds_compat-android) | 小米平板实测 DATA 和 HD。中英自动、手选法语，HD 实测 4× 纹理、2／4 张选章和第一章英文菜单。 / Xiaomi tablet, DATA and HD. Automatic Chinese and English, French override, 4× textures, two- and four-card pages and English Chapter 1 menus. |
+| iOS／iPadOS ARM64 | [Releases](https://github.com/SomJsA/DeadSpaceLegacy-iOS/releases) | [Source](https://github.com/SomJsA/DeadSpaceLegacy-iOS) | SE 3 真机实测中英文、恢复自动、横屏 6 页和竖屏 17 页。本轮未复测 iPad 和 Duo。 / Physical SE 3, Chinese and English, reset to Auto, six landscape and 17 portrait pages. No iPad or Duo retest. |
+| Linux x86_64 | [Releases](https://github.com/SomJsA/DeadSpaceMobile-Restored/releases) | [Source](https://github.com/SomJsA/HyperHLE_ds_compat-desktop) | WSL 和 Xvfb 实测便携版中英法菜单、超宽屏 5 页、第四张选中与跨页，已核 DEB 内容。 / Portable build under WSL and Xvfb, Chinese, English and French menus, five ultrawide pages, fourth-card selection and keyboard paging. DEB contents verified. |
+| macOS Apple Silicon | [Releases](https://github.com/SomJsA/DeadSpaceMobile-Restored/releases) | [Source](https://github.com/SomJsA/HyperHLE_ds_compat-desktop) | M1 实测自动中文与手选中英法文，17 张卡片分 5 页，点箭头和模拟方向键均可翻页。应用使用本机签名，未经公证。 / On M1, automatic Chinese and manual Chinese, English and French. All 17 cards fit on five pages. On-screen arrows and simulated direction keys worked. Ad hoc signed and unnotarized. |
 
 [报告问题 / Report an issue](https://github.com/SomJsA/DeadSpaceMobile-Restored/issues/new/choose)
+
+## R7.1 语言与选章 / Language and chapter selection
+
+启动器提供中英文。初次使用会读取系统语言。游戏菜单和高清字幕可用的语言取决于原版数据。更新会保留手动选择。如果切换系统语言后显示仍不对，请把启动器和游戏语言都切回自动，再启动游戏。无需删除存档。
+
+章节和列车段共 17 项。每页能放几张完整卡片，就按几张翻页。以 iPhone SE（第 3 代）横屏为例，第一页为第 1 至 3 章，第二页从矿区列车开始，第六页显示第 11、12 章。桌面端还有一处已知的翻译遗漏，英文界面下方向键提示图上的「选择」仍显示中文。
+
+The launcher supports Chinese and English and follows the system on first use. Available game and subtitle languages depend on the original data. Updates preserve manual choices. If a system language change has no effect, set both launcher and game language preferences back to Auto and start the game again. You can keep your saves.
+
+Chapter Select includes 17 entries counting the tram rides. Each page advances by the number of complete cards that fit. On an iPhone SE (3rd generation) in landscape, the first page shows Chapters 1–3, the second starts with Mines Tram, and the sixth shows Chapters 11 and 12. One desktop label is still untranslated. The arrow-key prompt shows 选择 (Select) even in English.
 
 ## R7 全画幅实拍 / R7 full-frame captures
 
